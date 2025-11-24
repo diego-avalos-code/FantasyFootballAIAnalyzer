@@ -8,11 +8,16 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.HashMap;
 
+/** This class Loads and caches all NFL players from the Sleeper API
+ * This class is used to be able to retrieve the players info fast and efficiently without repeatedly
+ * calling the API
+ */
 
 public class Players {
 
     private JSONObject playersCache = null;
 
+    //HashMap used for fast lookups O(1)
     private HashMap<String, JSONObject> playerMap = new HashMap<>();
 
     private String fetchPlayers() throws Exception {
@@ -23,7 +28,7 @@ public class Players {
         return response.body();
     }
 
-    //cache players
+    //cache players, only runs once.
     private void loadPlayers() throws Exception{
         if(playersCache == null){
             System.out.println("Loading players data from Sleeper API");
@@ -35,6 +40,7 @@ public class Players {
         }
     }
 
+    //Retrieves a single player's info from the cache
     public String[] getOnePlayer(String playerId) throws Exception {
         //load the cache
         loadPlayers();
@@ -54,6 +60,7 @@ public class Players {
         return player;
     }
 
+    //check if the player is a real player (numeric ID ) or if it is a Team defense
     private boolean isNumeric(String strNum) {
         if (strNum == null) {
             return false;

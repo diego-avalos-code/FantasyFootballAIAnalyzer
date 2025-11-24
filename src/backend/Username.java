@@ -7,8 +7,11 @@ import java.net.http.HttpResponse;
 
 import org.json.JSONObject;
 
-public class Username{
+/**
+ * Retrieves a user's display name from the Sleeper API given their Sleeper username.
+ */
 
+public class Username{
     public String getDisplayName(String username){
         try {
             HttpClient sleeperAPI = HttpClient.newHttpClient();

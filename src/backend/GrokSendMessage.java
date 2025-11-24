@@ -8,10 +8,14 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
+/**
+ * Prepares and sends a complete fantasy-football report request to GrokAI
+ * using the active roster, positions and league data retrieved from the Sleeper API
+ */
 public class GrokSendMessage{
     private final Rosters activeRoster;
     private final String CONTENT_TYPE = "application/json";
-    private final String AUTH = "Input key here";
+    private final String AUTH = "API key goes here";
     private String grokInstructions = "Hey grok give me a report on my fantasy team for this upcoming week. " +
             "Make sure you do your research online on who I should start and sit. " +
             "Then return text that says who I should start who should I sit and why, include your confidence estimation per position. " +
@@ -31,8 +35,8 @@ public class GrokSendMessage{
         return getGrokInstructions() + teamPosition + teamRoster;
     }
 
+    //Prepare and send final request to GrokAI
     public String sendGrok(){
-
         try {
             //gets the league ready
             System.out.println("Getting your league and team information...");
@@ -66,7 +70,7 @@ public class GrokSendMessage{
                       "stream": false,
                       "temperature": 0
                     }
-                    """.formatted(cleanUserContent);//.formatted(setInstructions(printUserTeamForGrok(getUserRoster()), printTeamPositionsForGrok(getLeagueTeamPositions())));
+                    """.formatted(cleanUserContent);
 
             HttpClient sleeperAPI = HttpClient.newHttpClient();
             HttpRequest GrokAI = HttpRequest.newBuilder()

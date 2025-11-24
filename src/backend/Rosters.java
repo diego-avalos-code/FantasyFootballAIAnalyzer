@@ -9,6 +9,11 @@ import java.util.ArrayList;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+/**
+ * Handles all the Sleeper API interactions related to team positions, rosters, and league info.
+ * Extends Players to reuse the players caching system
+ */
+
 public class Rosters extends Players{
     private String userId;
     private String userName;
@@ -38,6 +43,7 @@ public class Rosters extends Players{
         return leagueId;
     }
 
+    //Retrieves the user's Sleeper ID and league ID for the season
     public void getLeague() throws Exception{
         HttpClient sleeperAPI = HttpClient.newHttpClient();
         HttpRequest getData = HttpRequest.newBuilder()
@@ -56,6 +62,7 @@ public class Rosters extends Players{
         setLeagueId(userData.getString("league_id"));
     }
 
+    //Retrieves the roster for the active league ID
     private String getRosters() throws Exception{
         HttpClient sleeperAPI = HttpClient.newHttpClient();
         HttpRequest rosters = HttpRequest.newBuilder()
@@ -65,12 +72,12 @@ public class Rosters extends Players{
         return response.body();
     }
 
+    //Retrieves the roster for the active userID
     public ArrayList<String[]> getUserRoster() throws Exception {
         JSONArray rosters = new JSONArray(getRosters());
         ArrayList<String[]> teamPlayers = new ArrayList<>();
         for (int i = 0; i < rosters.length(); i++) {
             String ownerId = rosters.getJSONObject(i).getString("owner_id");
-            Username username = new Username();
             if (ownerId.equals(getUserId())){
                 for(int j = 0; j < rosters.getJSONObject(i).getJSONArray("players").length(); j++){
                     teamPlayers.add(getOnePlayer(rosters.getJSONObject(i).getJSONArray("players").getString(j)));
@@ -80,6 +87,7 @@ public class Rosters extends Players{
         return teamPlayers;
     }
 
+    //Retrieves the positions for the specific leagueID
     public ArrayList<String[]> getLeagueTeamPositions() throws Exception {
         ArrayList<String[]> teamPosition = new ArrayList<>();
         HttpClient sleeperAPI = HttpClient.newHttpClient();
@@ -98,6 +106,7 @@ public class Rosters extends Players{
         return teamPosition;
     }
 
+    //Just prints the user's team
     public void printUserTeam(ArrayList<String[]> team) {
         for (String[] player : team) {
             for (String value : player) {
@@ -107,6 +116,7 @@ public class Rosters extends Players{
         }
     }
 
+    //Returns the players from the specific user to send to GrokAI
     public String printUserTeamForGrok(ArrayList<String[]> team) {
         String returnTeam = "";
         for (String[] player : team) {
@@ -118,6 +128,7 @@ public class Rosters extends Players{
         return returnTeam;
     }
 
+    //Returns the positions to send to GrokAI
     public String printTeamPositionsForGrok(ArrayList<String[]> position){
         String returnTeamPosition = "";
         for (String[] player : position) {
