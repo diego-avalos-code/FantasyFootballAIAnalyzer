@@ -1,4 +1,4 @@
-Fantasy Football AI Analyzer — Backend Code
+Fantasy Football AI Analyzer (Backend Code)
 ============================================
 This repository contains the backend Java classes I wrote for my Fantasy Football AI Analyzer.  
 These classes handle all the data work behind the scenes:
@@ -9,7 +9,7 @@ These classes handle all the data work behind the scenes:
 - Preparing everything into a clean format  
 - Sending the final data to Grok (xAI) for analysis
 
-This repo only includes the backend logic — not the full application or any runnable code.  
+This repo only includes the backend logic, not the full application or any runnable code.  
 I’m just showcasing the core classes that do all the data processing.
 
 Included files:
@@ -23,5 +23,8 @@ Technologies used:
 - Sleeper API  
 - xAI Grok API  
 - JSON.org
+- AWS EC2
 
 These classes power the data flow for my AI Fantasy Football tool and show how I handle API calls, caching, JSON parsing, and preparing structured data for an LLM.
+
+The full application (including the Telegram bot) runs on an AWS EC2 instance, but only the backend logic is shown here.
